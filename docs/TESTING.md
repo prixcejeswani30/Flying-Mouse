@@ -14,8 +14,8 @@ Last updated: 29 December 2026
 | Cursor movement | Laptop cursor responded to hand movement; subsequent tuning improved the response. | Pass, tuning ongoing |
 | Calibration | Serial output reported `CALIBRATION OK`. | Pass |
 | Left click | User confirmed left-click operation. | Pass |
-| Right click | No explicit latest confirmation recorded. | Retest |
-| Touch sensor | No explicit latest confirmation recorded. | Retest |
+| Right click | User confirmed it started working with the newer firmware. | Pass |
+| Touch sensor | User confirmed it started working with the newer firmware. | Pass |
 | Battery operation/runtime | Not confirmed in the current test record. | Not tested/documented |
 | Enclosure / comfort | No final enclosure test recorded. | Pending |
 
@@ -39,8 +39,9 @@ This is a sample observation from one session. Calibration values can vary betwe
 - [ ] Verify cursor remains stable while the device is still.
 - [ ] Verify horizontal and vertical movement directions.
 - [ ] Verify each sensitivity profile.
-- [ ] Verify left-click and right-click independently.
-- [ ] Verify touch input behaviour independently.
+- [x] Verify left-click operation.
+- [x] Verify right-click operation with the newer firmware.
+- [x] Verify touch sensor operation with the newer firmware.
 - [ ] Disconnect and reconnect BLE; confirm recovery.
 - [ ] Repeat a test after a full power cycle.
 - [ ] Validate battery operation and record runtime only after safe power integration is confirmed.
