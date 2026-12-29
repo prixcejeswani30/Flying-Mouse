@@ -2,7 +2,7 @@
 
 Last updated: 29 December 2026
 
-<badge>Project completed</badge>
+**Status: Completed — 29 December 2026**
 
 ## Project goal
 
