@@ -1,6 +1,6 @@
 # Flying Mouse — BLE Motion-Controlled Mouse
 
-**Project status: Completed — 29 December 2026**
+
 
 Flying Mouse is a handheld wireless mouse that translates wrist movement into computer cursor movement using an ESP32-C3 SuperMini and a GY-521 (MPU-6050) motion sensor. It communicates with a computer over Bluetooth Low Energy (BLE) and includes physical click buttons and a touch input.
 
