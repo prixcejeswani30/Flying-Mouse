@@ -32,7 +32,8 @@ Check the labels on the actual board before changing wiring. See [Wiring](docs/W
 - The sensor identity register was read as `0x74` on this module.
 - BLE advertising and connection to a laptop were achieved.
 - The laptop cursor responded to motion; movement tuning and calibration were improved.
-- Left-click operation was confirmed.
+- Left-click operation is working.
+- With the newer firmware, right-click and the touch sensor are also working.
 - The firmware reports a successful calibration.
 
 See [Project progress](docs/PROJECT_PROGRESS.md) and [Testing notes](docs/TESTING.md).
@@ -41,7 +42,7 @@ See [Project progress](docs/PROJECT_PROGRESS.md) and [Testing notes](docs/TESTIN
 
 The project uses Arduino IDE with the ESP32-C3 board package, `HijelHID_BLEMouse 0.1.0`, and NimBLE-Arduino (2.3.8 or newer, as required by the library).
 
-The latest full sketch from the 29 December 2026 working session still needs to be placed in this repository as `firmware/Flying_Mouse.ino`. Do not substitute an older firmware revision: the current working version includes calibration, axis mapping, motion profiles, diagnostics, and saved settings.
+The latest full sketch from the 29 December 2026 working session still needs to be placed in this repository as `firmware/Flying_Mouse.ino`. Do not substitute an older firmware revision: the current working version includes calibration, axis mapping, motion profiles, diagnostics, saved settings, and working click/touch inputs.
 
 ## Repository layout
 
@@ -53,7 +54,7 @@ The latest full sketch from the 29 December 2026 working session still needs to 
 ## Known follow-up work
 
 - Add the exact latest firmware source.
-- Recheck right-click and touch-sensor behaviour in the current build.
+- Repeat motion and input checks after a clean power cycle.
 - Validate battery-powered operation and runtime; battery percentage is not measured by the current firmware.
 - Complete and test the enclosure.
 - Record repeatable test results across more than one host computer.
