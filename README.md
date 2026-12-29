@@ -31,16 +31,28 @@ Check the labels on the actual board before changing wiring. See [Wiring](docs/W
 - I²C scanner detected the motion sensor at address `0x68`.
 - The sensor identity register was read as `0x74` on this module.
 - BLE advertising and connection to a laptop were achieved.
-- The laptop cursor responded to motion; movement tuning and calibration were improved.
+- The laptop cursor responds to hand motion; movement tuning and calibration have been improved.
 - Left-click operation is working.
 - With the newer firmware, right-click and the touch sensor are also working.
-- The firmware reports a successful calibration.
+- The firmware has reported successful calibration during testing.
 
 See [Project progress](docs/PROJECT_PROGRESS.md) and [Testing notes](docs/TESTING.md).
 
+## Project status — prototype, not final
+
+**The Flying Mouse is functional as a working prototype, but the overall project is still under development and is not yet complete.** Basic BLE connection, cursor movement, left-click, right-click, and touch input have been demonstrated. However, further refinement and testing are still needed.
+
+In particular:
+- **Calibration:** calibration can complete successfully, but its consistency and reliability across repeated starts and different conditions still need to be checked and improved.
+- **Sensitivity and movement tuning:** cursor sensitivity, smoothness, and responsiveness still need adjustment so movement feels consistent and predictable.
+- **Reliability testing:** more repeated tests are needed, including after disconnecting/reconnecting and after a full power cycle.
+- **Remaining build work:** battery-powered runtime and the final enclosure still need to be validated.
+
+These are remaining development tasks, not a statement that the mouse does not work. The current build already demonstrates the core functionality; the goal now is to make it more stable, refined, and dependable.
+
 ## Firmware
 
-The complete sketch is available at **[firmware/Flying_Mouse.ino](firmware/Flying_Mouse.ino)**.
+The current sketch is available at **[firmware/Flying_Mouse.ino](firmware/Flying_Mouse.ino)**.
 
 The project uses Arduino IDE with the ESP32-C3 board package, `HijelHID_BLEMouse 0.1.0`, and NimBLE-Arduino (2.3.8 or newer, as required by the library). The BLE device name in this source is `MPU_Mouse`.
 
@@ -53,13 +65,13 @@ The firmware includes calibration, axis mapping, Precision/Balanced/Fast motion 
 - `docs/TESTING.md` — test observations and items still to verify
 - `firmware/Flying_Mouse.ino` — full ESP32-C3 firmware
 
-## Known follow-up work
+## Next steps
 
-- Repeat motion and input checks after a clean power cycle.
+- Improve calibration consistency and verify it across repeated runs.
+- Tune sensitivity and cursor movement for smoother, more predictable control.
+- Repeat motion and input checks after a clean power cycle and BLE reconnection.
 - Validate battery-powered operation and runtime; battery percentage is not measured by the current firmware.
 - Complete and test the enclosure.
 - Record repeatable test results across more than one host computer.
 
-## Project status
-
-Working prototype in iterative testing. This repository records observed results and does not claim that unverified features are complete.
+This repository records observed results and ongoing work. Features that have not been tested are not presented as complete.
