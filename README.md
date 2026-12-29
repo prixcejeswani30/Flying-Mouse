@@ -40,20 +40,21 @@ See [Project progress](docs/PROJECT_PROGRESS.md) and [Testing notes](docs/TESTIN
 
 ## Firmware
 
-The project uses Arduino IDE with the ESP32-C3 board package, `HijelHID_BLEMouse 0.1.0`, and NimBLE-Arduino (2.3.8 or newer, as required by the library).
+The complete sketch is available at **[firmware/Flying_Mouse.ino](firmware/Flying_Mouse.ino)**.
 
-The latest full sketch from the 29 December 2026 working session still needs to be placed in this repository as `firmware/Flying_Mouse.ino`. Do not substitute an older firmware revision: the current working version includes calibration, axis mapping, motion profiles, diagnostics, saved settings, and working click/touch inputs.
+The project uses Arduino IDE with the ESP32-C3 board package, `HijelHID_BLEMouse 0.1.0`, and NimBLE-Arduino (2.3.8 or newer, as required by the library). The BLE device name in this source is `MPU_Mouse`.
+
+The firmware includes calibration, axis mapping, Precision/Balanced/Fast motion profiles, diagnostics, saved mapping settings, BLE mouse movement, left/right clicks, and touch-controlled motion.
 
 ## Repository layout
 
 - `docs/PROJECT_PROGRESS.md` — development log and current status
 - `docs/WIRING.md` — pin map
 - `docs/TESTING.md` — test observations and items still to verify
-- `firmware/Flying_Mouse.ino` — latest working firmware (to be added)
+- `firmware/Flying_Mouse.ino` — full ESP32-C3 firmware
 
 ## Known follow-up work
 
-- Add the exact latest firmware source.
 - Repeat motion and input checks after a clean power cycle.
 - Validate battery-powered operation and runtime; battery percentage is not measured by the current firmware.
 - Complete and test the enclosure.
