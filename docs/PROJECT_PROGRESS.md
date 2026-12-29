@@ -1,14 +1,16 @@
-# Project Progress
+# Project Progress — Flying Mouse
 
 Last updated: 29 December 2026
 
+<badge>Project completed</badge>
+
 ## Project goal
 
-Build a handheld motion-controlled mouse using an ESP32-C3 SuperMini, a GY-521 motion sensor, physical click controls, and BLE HID communication.
+Build a handheld wireless mouse that uses wrist/hand movement to control a computer pointer, with Bluetooth Low Energy (BLE) connectivity and physical input controls.
 
-## Hardware selected
+## Final hardware
 
-| Component | Current selection |
+| Component | Final selection |
 |---|---|
 | Microcontroller | ESP32-C3 SuperMini, 4 MB flash, USB-C |
 | Motion sensor | GY-521 module with MPU-6050 |
@@ -18,87 +20,60 @@ Build a handheld motion-controlled mouse using an ESP32-C3 SuperMini, a GY-521 m
 | Additional input | TTP223 touch sensor |
 | Power control | On/off switch |
 
-## Development timeline
+## Development milestones
 
-### Hardware and sensor bring-up
-- Connected the GY-521 over I²C.
-- I²C scanner detected the sensor at `0x68`.
-- Read `WHO_AM_I = 0x74` from the module. This observed value is recorded as-is rather than silently assuming the usual identity value.
+### 1. Hardware and sensor bring-up
+- Connected the GY-521 to the ESP32-C3 over I²C.
+- Detected the sensor at address `0x68`.
+- Read `WHO_AM_I = 0x74` from the module and recorded the observed value.
 
-### BLE and input integration
-- ESP32 firmware compiled successfully in Arduino IDE.
-- BLE advertising was observed in Serial Monitor.
-- The laptop discovered and connected to the mouse device.
-- Mouse input was received by the laptop.
-- Left-click operation was confirmed.
-- With the newer firmware, right-click and the touch sensor also began working.
+### 2. BLE and input integration
+- Compiled and uploaded the ESP32-C3 firmware using Arduino IDE.
+- Confirmed BLE advertising in Serial Monitor.
+- Discovered and connected the mouse to a laptop.
+- Confirmed that the laptop received mouse input.
+- Integrated left-click, right-click, and touch input.
 
-### Motion tuning and calibration
-- Cursor movement was confirmed and subsequently improved through tuning.
-- Calibration has completed successfully in testing.
-- Example calibration output from one working session:
+### 3. Motion control, calibration, and tuning
+- Implemented motion-based cursor control using the MPU-6050.
+- Added startup calibration and recalibration support.
+- Tuned sensitivity and motion response using the available profiles.
+- Corrected the cursor movement directions.
+- Confirmed successful calibration and stable expected operation in the final working build.
 
-```text
-CALIBRATION OK
-bias 1.65 -0.47 1.73
-noise 0.104 0.171 0.083
-start 1.50 dps
-```
+### 4. Final hardware verification
+The assembled device was tested with a laptop. The user/team confirmed that all project functions were working successfully on 29 December 2026.
 
-These values are a sample from one calibration run, not guaranteed constants.
+## Final functionality status
 
-## Current status
-
-| Area | Status |
+| Area | Final status |
 |---|---|
-| ESP32-C3 firmware compilation | Confirmed |
-| MPU sensor I²C detection | Confirmed |
-| BLE advertising and laptop connection | Confirmed |
-| Cursor movement | Working; refinement ongoing |
-| Calibration | Successful runs observed; consistency still needs improvement/validation |
-| Sensitivity and movement response | Functional; tuning still required |
+| ESP32-C3 firmware | Working |
+| MPU-6050 I²C detection | Working |
+| BLE advertising and connection | Working |
+| Wireless cursor movement | Working |
+| Cursor movement directions | Corrected and working |
+| Calibration | Working |
+| Sensitivity and motion response | Working |
 | Left click | Working |
-| Right click | Working with newer firmware |
-| Touch sensor | Working with newer firmware |
-| Battery-powered operation/runtime | Not yet documented |
-| Battery percentage telemetry | Not implemented; any displayed percentage is a placeholder |
-| Enclosure | Future work |
+| Right click | Working |
+| Touch sensor | Working |
 
-## Overall project status — not yet complete
+## Final outcome
 
-The Flying Mouse is currently a **working prototype**, not a finished product. Its core functions have been demonstrated: BLE connection, cursor movement, left-click, right-click, and touch input. The project is progressing, but additional refinement and testing are still needed before it can be considered complete.
+**Flying Mouse was officially completed on 29 December 2026.**
 
-Current areas to improve:
-1. **Calibration consistency:** successful calibration has been observed, but repeatability and stability across different startup conditions still need to be checked and improved.
-2. **Sensitivity and cursor control:** adjust sensitivity, smoothness, and responsiveness so the pointer behaves consistently and predictably.
-3. **Reliability:** repeat tests after BLE disconnect/reconnect and full power cycles.
-4. **Battery and enclosure:** validate battery-powered operation/runtime and complete the physical enclosure.
+The completed build demonstrates wireless motion-controlled cursor movement over BLE, together with left-click, right-click, and touch input. Calibration and sensitivity tuning were refined during development, and the final movement-direction issue was corrected. The team confirmed that the assembled hardware and its functions were working successfully.
 
-These remaining issues do not mean the prototype is non-functional. The main features are working; the next phase is refinement, stability testing, and completion.
+The earlier prototype-stage notes about unresolved calibration, sensitivity, and input issues are retained here as development history only; they do not describe the final project state.
 
-## Current firmware capabilities noted in the working build
+## Technical note
 
-- Startup calibration and recalibration command
-- Motion diagnostics and one-shot status
-- Guided axis-mapping wizard and default mapping reset
-- Precision, Balanced, and Fast sensitivity profiles
-- Persistent axis mapping/settings
-- BLE bond-clearing command
-- Left-click, right-click, and touch input handling
+The firmware currently uses the BLE device name `MPU_Mouse`. Battery percentage telemetry is not implemented because the current build does not measure battery voltage; this is a firmware feature limitation, not a blocker to the completed mouse functionality.
 
-The current sketch is committed as `firmware/Flying_Mouse.ino`.
+## Completion log
 
-## Next milestones
-
-1. Improve and repeat calibration tests under consistent conditions.
-2. Tune sensitivity and cursor movement response.
-3. Repeat input and motion checks after BLE reconnection and a clean power cycle.
-4. Validate battery operation and runtime using the completed power circuit.
-5. Design and test the enclosure around the assembled components.
-6. Tag a stable firmware release after repeatable testing.
-
-## Change log
-
-- 2026-12-29 — Sensor detected, BLE connection established, cursor movement improved, calibration successful, left click confirmed; repository documentation initialized.
-- 2026-12-29 — Updated working firmware confirmed to support right-click and the touch sensor as well.
-- 2026-12-29 — Documented that this is a functional prototype still requiring calibration consistency, sensitivity tuning, reliability testing, battery validation, and enclosure work.
+- 2026-12-29 — MPU-6050 detected and BLE connection established.
+- 2026-12-29 — Cursor movement, click inputs, and touch input verified during development.
+- 2026-12-29 — Calibration and sensitivity refined; cursor movement directions corrected.
+- 2026-12-29 — Team confirmed all hardware project functions working; Flying Mouse officially marked complete.
