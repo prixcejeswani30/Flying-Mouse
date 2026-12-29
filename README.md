@@ -1,18 +1,22 @@
 # Flying Mouse — BLE Motion-Controlled Mouse
 
-A handheld prototype that uses an ESP32-C3 SuperMini and a GY-521 (MPU-6050) motion sensor to control a computer pointer over Bluetooth Low Energy (BLE).
+**Project status: Completed — 29 December 2026**
 
-## Current hardware
+Flying Mouse is a handheld wireless mouse that translates wrist movement into computer cursor movement using an ESP32-C3 SuperMini and a GY-521 (MPU-6050) motion sensor. It communicates with a computer over Bluetooth Low Energy (BLE) and includes physical click buttons and a touch input.
+
+The assembled hardware project is now complete. The team has confirmed that the core functions — BLE connection, motion-based cursor control, calibration, left-click, right-click, and touch input — are all working successfully.
+
+## Hardware
 
 - ESP32-C3 SuperMini (4 MB flash, USB-C)
-- GY-521 / MPU-6050 motion sensor
-- Two push buttons for mouse clicks
+- GY-521 module with MPU-6050 motion sensor
+- Two push buttons for left- and right-click
 - TTP223 touch sensor module
 - 3.7 V, 1000 mAh 1S Li-Po battery
 - TP4056 charging module
 - On/off switch and hookup wires
 
-## Current wiring
+## Wiring reference
 
 | Module / signal | ESP32-C3 connection |
 |---|---|
@@ -24,54 +28,45 @@ A handheld prototype that uses an ESP32-C3 SuperMini and a GY-521 (MPU-6050) mot
 | Right button | GPIO 3 (other side to GND) |
 | TTP223 signal | GPIO 4 |
 
-Check the labels on the actual board before changing wiring. See [Wiring](docs/WIRING.md).
+Check the labels on the actual board before changing wiring. See [Wiring Reference](docs/WIRING.md).
 
-## Verified progress
+## Completed and verified functionality
 
-- I²C scanner detected the motion sensor at address `0x68`.
-- The sensor identity register was read as `0x74` on this module.
-- BLE advertising and connection to a laptop were achieved.
-- The laptop cursor responds to hand motion; movement tuning and calibration have been improved.
-- Left-click operation is working.
-- With the newer firmware, right-click and the touch sensor are also working.
-- The firmware has reported successful calibration during testing.
+- Motion sensor detection over I²C at address `0x68`.
+- Sensor identity-register value read as `0x74` on the assembled module.
+- BLE advertising, discovery, and connection to a laptop.
+- Wireless cursor movement controlled by hand/wrist motion.
+- Calibration and motion-response tuning.
+- Corrected cursor movement directions.
+- Left-click and right-click input.
+- Touch sensor input and touch-controlled operation.
 
-See [Project progress](docs/PROJECT_PROGRESS.md) and [Testing notes](docs/TESTING.md).
-
-## Project status — prototype, not final
-
-**The Flying Mouse is functional as a working prototype, but the overall project is still under development and is not yet complete.** Basic BLE connection, cursor movement, left-click, right-click, and touch input have been demonstrated. However, further refinement and testing are still needed.
-
-In particular:
-- **Calibration:** calibration can complete successfully, but its consistency and reliability across repeated starts and different conditions still need to be checked and improved.
-- **Sensitivity and movement tuning:** cursor sensitivity, smoothness, and responsiveness still need adjustment so movement feels consistent and predictable.
-- **Reliability testing:** more repeated tests are needed, including after disconnecting/reconnecting and after a full power cycle.
-- **Remaining build work:** battery-powered runtime and the final enclosure still need to be validated.
-
-These are remaining development tasks, not a statement that the mouse does not work. The current build already demonstrates the core functionality; the goal now is to make it more stable, refined, and dependable.
+The project was tested on a laptop, with the cursor responding to movement and the input controls operating as expected.
 
 ## Firmware
 
-The current sketch is available at **[firmware/Flying_Mouse.ino](firmware/Flying_Mouse.ino)**.
+The Arduino sketch is available at **[firmware/Flying_Mouse.ino](firmware/Flying_Mouse.ino)**.
 
-The project uses Arduino IDE with the ESP32-C3 board package, `HijelHID_BLEMouse 0.1.0`, and NimBLE-Arduino (2.3.8 or newer, as required by the library). The BLE device name in this source is `MPU_Mouse`.
+- Board: **ESP32C3 Dev Module**
+- USB CDC On Boot: **Enabled**
+- BLE HID library: `HijelHID_BLEMouse 0.1.0`
+- Dependency: `NimBLE-Arduino` 2.3.8 or newer
+- BLE device name configured in the firmware: `MPU_Mouse`
 
-The firmware includes calibration, axis mapping, Precision/Balanced/Fast motion profiles, diagnostics, saved mapping settings, BLE mouse movement, left/right clicks, and touch-controlled motion.
+The firmware includes startup calibration, recalibration, diagnostics, axis mapping, Precision/Balanced/Fast motion profiles, saved mapping settings, BLE mouse movement, click handling, and touch input.
 
-## Repository layout
+## Repository structure
 
-- `docs/PROJECT_PROGRESS.md` — development log and current status
-- `docs/WIRING.md` — pin map
-- `docs/TESTING.md` — test observations and items still to verify
-- `firmware/Flying_Mouse.ino` — full ESP32-C3 firmware
+- `firmware/Flying_Mouse.ino` — ESP32-C3 firmware
+- `docs/PROJECT_PROGRESS.md` — project development and completion record
+- `docs/WIRING.md` — hardware pin connections
+- `docs/TESTING.md` — verification and test record
 
-## Next steps
+## Completion note
 
-- Improve calibration consistency and verify it across repeated runs.
-- Tune sensitivity and cursor movement for smoother, more predictable control.
-- Repeat motion and input checks after a clean power cycle and BLE reconnection.
-- Validate battery-powered operation and runtime; battery percentage is not measured by the current firmware.
-- Complete and test the enclosure.
-- Record repeatable test results across more than one host computer.
+This repository documents the completed working hardware project as of **29 December 2026**. Earlier development notes that described calibration, sensitivity, or input integration as unfinished have been superseded by the final successful hardware tests.
 
-This repository records observed results and ongoing work. Features that have not been tested are not presented as complete.
+A battery-percentage indicator is not implemented because the current hardware/firmware does not measure battery voltage. This does not affect the demonstrated mouse functionality.
+
+---
+Built as a hands-on hardware and embedded-systems project by **THE GOLDEN DAWN**.
