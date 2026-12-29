@@ -1,0 +1,21 @@
+# Arduino IDE
+*.hex
+*.elf
+*.bin
+*.map
+*.o
+*.a
+*.d
+build/
+cmake-build-*/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
