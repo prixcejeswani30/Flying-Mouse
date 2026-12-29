@@ -69,4 +69,4 @@ This repository documents the completed working hardware project as of **29 Dece
 A battery-percentage indicator is not implemented because the current hardware/firmware does not measure battery voltage. This does not affect the demonstrated mouse functionality.
 
 ---
-Built as a hands-on hardware and embedded-systems project by **THE GOLDEN DAWN**.
+
