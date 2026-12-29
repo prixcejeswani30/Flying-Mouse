@@ -31,6 +31,7 @@ Build a handheld motion-controlled mouse using an ESP32-C3 SuperMini, a GY-521 m
 - The laptop discovered and connected to the mouse device.
 - Mouse input was received by the laptop.
 - Left-click operation was confirmed.
+- With the newer firmware, right-click and the touch sensor also began working.
 
 ### Motion tuning and calibration
 - Cursor movement was confirmed and subsequently improved through tuning.
@@ -55,9 +56,9 @@ These values are a sample from one calibration run, not guaranteed constants.
 | BLE advertising and laptop connection | Confirmed |
 | Cursor movement | Working; tuning improved |
 | Calibration | Successful |
-| Left click | Confirmed |
-| Right click | Needs a fresh explicit test |
-| Touch input | Needs a fresh explicit test |
+| Left click | Working |
+| Right click | Working with newer firmware |
+| Touch sensor | Working with newer firmware |
 | Battery-powered operation/runtime | Not yet documented |
 | Battery percentage telemetry | Not implemented; any displayed percentage is a placeholder |
 | Enclosure | Future work |
@@ -70,14 +71,14 @@ These values are a sample from one calibration run, not guaranteed constants.
 - Precision, Balanced, and Fast sensitivity profiles
 - Persistent axis mapping/settings
 - BLE bond-clearing command
-- Button and touch input handling
+- Left-click, right-click, and touch input handling
 
 The exact current sketch should be committed as `firmware/Flying_Mouse.ino`. Do not treat older firmware snapshots as the latest working build.
 
 ## Next milestones
 
 1. Add the exact 29 December 2026 working sketch.
-2. Re-test left click, right click, touch gating, and cursor movement after a clean power cycle.
+2. Repeat input and motion checks after a clean power cycle.
 3. Record the exact host OS and test conditions.
 4. Validate battery operation and runtime using the completed power circuit.
 5. Design and test the enclosure around the assembled components.
@@ -85,4 +86,5 @@ The exact current sketch should be committed as `firmware/Flying_Mouse.ino`. Do 
 
 ## Change log
 
-- 2026-12-29 — Sensor detected, BLE connection established, cursor movement improved, calibration successful, and left click confirmed. Repository documentation initialized.
+- 2026-12-29 — Sensor detected, BLE connection established, cursor movement improved, calibration successful, left click confirmed; repository documentation initialized.
+- 2026-12-29 — Updated working firmware confirmed to support right-click and the touch sensor as well.
