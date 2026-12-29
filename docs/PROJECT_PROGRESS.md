@@ -35,8 +35,8 @@ Build a handheld motion-controlled mouse using an ESP32-C3 SuperMini, a GY-521 m
 
 ### Motion tuning and calibration
 - Cursor movement was confirmed and subsequently improved through tuning.
-- Calibration completed successfully.
-- Example calibration output from the working session:
+- Calibration has completed successfully in testing.
+- Example calibration output from one working session:
 
 ```text
 CALIBRATION OK
@@ -54,14 +54,27 @@ These values are a sample from one calibration run, not guaranteed constants.
 | ESP32-C3 firmware compilation | Confirmed |
 | MPU sensor I²C detection | Confirmed |
 | BLE advertising and laptop connection | Confirmed |
-| Cursor movement | Working; tuning improved |
-| Calibration | Successful |
+| Cursor movement | Working; refinement ongoing |
+| Calibration | Successful runs observed; consistency still needs improvement/validation |
+| Sensitivity and movement response | Functional; tuning still required |
 | Left click | Working |
 | Right click | Working with newer firmware |
 | Touch sensor | Working with newer firmware |
 | Battery-powered operation/runtime | Not yet documented |
 | Battery percentage telemetry | Not implemented; any displayed percentage is a placeholder |
 | Enclosure | Future work |
+
+## Overall project status — not yet complete
+
+The Flying Mouse is currently a **working prototype**, not a finished product. Its core functions have been demonstrated: BLE connection, cursor movement, left-click, right-click, and touch input. The project is progressing, but additional refinement and testing are still needed before it can be considered complete.
+
+Current areas to improve:
+1. **Calibration consistency:** successful calibration has been observed, but repeatability and stability across different startup conditions still need to be checked and improved.
+2. **Sensitivity and cursor control:** adjust sensitivity, smoothness, and responsiveness so the pointer behaves consistently and predictably.
+3. **Reliability:** repeat tests after BLE disconnect/reconnect and full power cycles.
+4. **Battery and enclosure:** validate battery-powered operation/runtime and complete the physical enclosure.
+
+These remaining issues do not mean the prototype is non-functional. The main features are working; the next phase is refinement, stability testing, and completion.
 
 ## Current firmware capabilities noted in the working build
 
@@ -73,13 +86,13 @@ These values are a sample from one calibration run, not guaranteed constants.
 - BLE bond-clearing command
 - Left-click, right-click, and touch input handling
 
-The exact current sketch should be committed as `firmware/Flying_Mouse.ino`. Do not treat older firmware snapshots as the latest working build.
+The current sketch is committed as `firmware/Flying_Mouse.ino`.
 
 ## Next milestones
 
-1. Add the exact 29 December 2026 working sketch.
-2. Repeat input and motion checks after a clean power cycle.
-3. Record the exact host OS and test conditions.
+1. Improve and repeat calibration tests under consistent conditions.
+2. Tune sensitivity and cursor movement response.
+3. Repeat input and motion checks after BLE reconnection and a clean power cycle.
 4. Validate battery operation and runtime using the completed power circuit.
 5. Design and test the enclosure around the assembled components.
 6. Tag a stable firmware release after repeatable testing.
@@ -88,3 +101,4 @@ The exact current sketch should be committed as `firmware/Flying_Mouse.ino`. Do 
 
 - 2026-12-29 — Sensor detected, BLE connection established, cursor movement improved, calibration successful, left click confirmed; repository documentation initialized.
 - 2026-12-29 — Updated working firmware confirmed to support right-click and the touch sensor as well.
+- 2026-12-29 — Documented that this is a functional prototype still requiring calibration consistency, sensitivity tuning, reliability testing, battery validation, and enclosure work.
